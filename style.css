@@ -1,0 +1,255 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Background */
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(ellipse at 50% 40%, #c6b0f3 0%, #f0f4ff 70%);
+}
+
+/* Card Container */
+.container {
+    background: linear-gradient(145deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.65) 100%);
+    backdrop-filter: blur(20px);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    width: 350px;
+    border: 1px solid rgba(140, 90, 255, 0.2);
+
+    /* Glow effect */
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.8),
+        0 20px 60px rgba(120, 60, 220, 0.12),
+        0 0 80px rgba(120, 60, 220, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+    transition: 0.3s ease;
+}
+.signature {
+    margin-top: 20px;
+    font-size: 13px;
+    color: rgba(45, 27, 110, 0.6);
+    letter-spacing: 0.5px;
+}
+
+/* Hover Glow Boost */
+.container:hover {
+    transform: translateY(-5px);
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.9),
+        0 24px 70px rgba(120, 60, 220, 0.2),
+        0 0 120px rgba(120, 60, 220, 0.15),
+        0 0 60px rgba(91, 143, 255, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Title */
+h1 {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    color: #2d1b6e;
+    margin-bottom: 20px;
+    font-size: 26px;
+    letter-spacing: 1px;
+}
+
+/* Input */
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(140, 90, 255, 0.25);
+    outline: none;
+    margin-bottom: 15px;
+    font-size: 16px;
+
+    background: rgba(255, 255, 255, 0.7);
+    color: #2d1b6e;
+    transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+input::placeholder {
+    color: rgba(80, 60, 140, 0.45);
+}
+
+input:focus {
+    border-color: rgba(140, 90, 255, 0.6);
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 0 0 3px rgba(140, 90, 255, 0.15), 0 0 20px rgba(140, 90, 255, 0.08);
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #8a45ff 0%, #5b8fff 100%);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 20px rgba(120, 70, 255, 0.3), 0 0 40px rgba(91, 143, 255, 0.15);
+}
+
+/* Button Hover */
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 30px rgba(120, 70, 255, 0.45), 0 0 60px rgba(91, 143, 255, 0.25);
+    filter: brightness(1.1);
+}
+
+/* Message Text */
+#message {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #2d1b6e;
+    font-weight: 500;
+}
+
+/* Lights container */
+.lights {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    padding: 10px 20px;
+}
+
+/* Base light style */
+.light {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #222;
+    opacity: 0.3;
+    transition: 0.3s ease;
+}
+
+/* Individual colors (OFF state) */
+.red    { background: #ff4b5c; }
+.yellow { background: #ffc107; }
+.green  { background: #28ff7a; }
+
+/* ON states (glow effect) */
+.active.red {
+    opacity: 1;
+    box-shadow: 0 0 20px #ff4b5c, 0 0 40px #ff4b5c;
+}
+
+.active.yellow {
+    opacity: 1;
+    box-shadow: 0 0 20px #ffc107, 0 0 40px #ffc107;
+}
+
+.active.green {
+    opacity: 1;
+    box-shadow: 0 0 20px #28ff7a, 0 0 40px #28ff7a;
+}
+
+/* ── Tablet (max 768px) ── */
+@media (max-width: 768px) {
+    .container {
+        width: 90%;
+        padding: 32px 28px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .light {
+        width: 50px;
+        height: 50px;
+    }
+
+    input,
+    button {
+        font-size: 15px;
+        padding: 11px;
+    }
+
+    #message {
+        font-size: 16px;
+    }
+}
+
+/* ── Mobile (max 480px) ── */
+@media (max-width: 480px) {
+    body {
+        align-items: center;
+        padding: 20px;
+        height: 100dvh;
+    }
+
+    .container {
+        width: 100%;
+        padding: 28px 20px;
+        border-radius: 16px;
+    }
+
+    h1 {
+        font-size: 20px;
+        letter-spacing: 0.5px;
+        margin-bottom: 16px;
+    }
+
+    .lights {
+        padding: 8px 12px;
+        margin-bottom: 20px;
+    }
+
+    .light {
+        width: 44px;
+        height: 44px;
+    }
+
+    input {
+        font-size: 14px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+    }
+
+    button {
+        font-size: 14px;
+        padding: 11px;
+    }
+
+    #message {
+        font-size: 15px;
+        margin-top: 16px;
+    }
+}
+
+/* ── Small Mobile (max 360px) ── */
+@media (max-width: 360px) {
+    .container {
+        padding: 22px 16px;
+    }
+
+    h1 {
+        font-size: 18px;
+    }
+
+    .light {
+        width: 38px;
+        height: 38px;
+    }
+
+    input,
+    button {
+        font-size: 13px;
+        padding: 10px;
+    }
+
+    #message {
+        font-size: 14px;
+    }
+} 

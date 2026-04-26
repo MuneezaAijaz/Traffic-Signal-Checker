@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffc Signal Checker</title>
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Traffic Signal Checker </h1>
+        <div class="lights">
+    <div id="redLight" class="light red"></div>
+    <div id="yellowLight" class="light yellow"></div>
+    <div id="greenLight" class="light green"></div>
+</div>
+    <input type="text" id="colorInput" oninput="signalChecker()" placeholder="Enter Any Signal Color">
+    <br>
+    <button onclick="signalChecker()">Check</button>
+    <p id="message"></p>
+    <p class="signature">Created by Muneeza Aijaz ✨</p>
+    </div>
+    <script src="./app.js"></script>
+</body>
+</html>
+
+
